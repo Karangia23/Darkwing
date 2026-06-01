@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dqojtyf4in0y3"]
+
+[ext_resource type="Script" uid="uid://b4fk5dyqev2lf" path="res://scripts/DEPRECATEDcharacter.gd" id="1_rkhd4"]
+[ext_resource type="Texture2D" uid="uid://c5jur5vn3uan5" path="res://textures/bobik.png" id="2_lrhn5"]
+[ext_resource type="Script" uid="uid://cupkxro8youuu" path="res://scripts/area_2d.gd" id="2_my7n2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dkjbp"]
+
+[node name="Character" type="Node2D" unique_id=133847244]
+script = ExtResource("1_rkhd4")
+speed = null
+gravity = null
+acceleration = null
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1385778543]
+script = ExtResource("2_my7n2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1035798778]
+position = Vector2(10, -7)
+shape = SubResource("CircleShape2D_dkjbp")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=232230460]
+texture_filter = 3
+position = Vector2(9, -8)
+scale = Vector2(1.4375, 1.4375)
+texture = ExtResource("2_lrhn5")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]

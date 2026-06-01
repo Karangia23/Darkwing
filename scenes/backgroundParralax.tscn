@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://sh72bm7brnjn"]
+
+[ext_resource type="Texture2D" uid="uid://f5snvcsbedfu" path="res://textures/backgrounds/1/backgroundClouds.png" id="1_6htv4"]
+[ext_resource type="Texture2D" uid="uid://bfgghincobjl0" path="res://textures/backgrounds/1/backgroundMountains.png" id="2_t53kp"]
+[ext_resource type="Texture2D" uid="uid://bv72sbv7ed4jh" path="res://textures/backgrounds/1/backgroundGround.png" id="3_dr3ic"]
+
+[node name="Parralax" type="Node2D" unique_id=194030979]
+
+[node name="Sky" type="Parallax2D" parent="." unique_id=2109808480]
+
+[node name="ColorRect" type="ColorRect" parent="Sky" unique_id=2086693709]
+offset_right = 1282.0
+offset_bottom = 719.0
+color = Color(0.32999998, 0.91066676, 1, 1)
+
+[node name="Clouds" type="Parallax2D" parent="." unique_id=1069345813]
+scroll_scale = Vector2(0.2, 1)
+repeat_size = Vector2(1280, 0)
+repeat_times = 8
+
+[node name="Clouds" type="Sprite2D" parent="Clouds" unique_id=618342668]
+texture_filter = 1
+position = Vector2(624.00006, 379)
+scale = Vector2(4.5195313, 7.7421875)
+texture = ExtResource("1_6htv4")
+
+[node name="Mountains" type="Parallax2D" parent="." unique_id=594194414]
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(1280, 0)
+repeat_times = 6
+
+[node name="Mountains" type="Sprite2D" parent="Mountains" unique_id=1483864216]
+texture_filter = 1
+position = Vector2(735.00006, 452)
+scale = Vector2(7.9374995, 7.9374995)
+texture = ExtResource("2_t53kp")
+
+[node name="grounds" type="Parallax2D" parent="." unique_id=607629443]
+scroll_scale = Vector2(0.7, 1)
+repeat_size = Vector2(2329, 0)
+repeat_times = 5
+
+[node name="Mountains" type="Sprite2D" parent="grounds" unique_id=1430890364]
+texture_filter = 1
+position = Vector2(590, 421.75003)
+scale = Vector2(9.3046875, 9.3046875)
+texture = ExtResource("3_dr3ic")

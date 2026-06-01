@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bc2yjrn2eh2gp"]
+
+[ext_resource type="Script" uid="uid://bh7rgeceemk65" path="res://scenes/character_cb_2d.gd" id="1_w8ucf"]
+[ext_resource type="Texture2D" uid="uid://c5jur5vn3uan5" path="res://textures/bobik.png" id="2_fnv88"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ilbob"]
+size = Vector2(42, 32)
+
+[node name="CharacterCb2d" type="CharacterBody2D" unique_id=328820035]
+script = ExtResource("1_w8ucf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1846711817]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_ilbob")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1829012393]
+texture_filter = 3
+position = Vector2(-2.5000002, 0)
+scale = Vector2(3.6874998, 2.5)
+texture = ExtResource("2_fnv88")

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bffs0yqr2jdrx"]
+
+[ext_resource type="Texture2D" uid="uid://eavr0xs5uq2o" path="res://textures/tileSetGrass.png" id="1_u52ul"]
+[ext_resource type="Texture2D" uid="uid://c4nmu0c1tncnf" path="res://textures/background.png" id="2_vonw3"]
+[ext_resource type="PackedScene" uid="uid://bc2yjrn2eh2gp" path="res://scenes/characterCB2D.tscn" id="3_w8frs"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vonw3"]
+resource_name = "grass"
+texture = ExtResource("1_u52ul")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5756207, -8, 8, -8, 8, 8, -5.75548, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 7.073016, -8, 6.93433, 8, -8, 8)
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5756207, -8, 8, -8, 8, 8, -5.9900074, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 6.0328674, -8, 5.6168075, 8, -8, 8)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.7881603, -8, 8, -8, 8, 8, 0.5395756, 5.75548, -5.75548, 1.978447)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 5.935339, -0.17985916, 5.935339, -2.877739, -0.71943474, -8, 4.4964695)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 0.17985916, 3.956892, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_oi3di"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_vonw3")
+
+[node name="level" type="Node2D" unique_id=1413155370]
+
+[node name="TileMap" type="TileMap" parent="." unique_id=962036808]
+texture_filter = 3
+scale = Vector2(4, 4)
+tile_set = SubResource("TileSet_oi3di")
+format = 2
+layer_0/tile_data = PackedInt32Array(393219, 1, 0, 458755, 1, 1, 524291, 1, 2, 393220, 65537, 0, 458756, 65537, 1, 524292, 65537, 1, 393221, 65537, 0, 393222, 65537, 0, 458758, 65537, 1, 524294, 131073, 1, 393223, 65537, 0, 458759, 65537, 2, 393224, 65537, 0, 458760, 65537, 1, 524296, 1, 1, 393225, 65537, 0, 393226, 65537, 0, 393227, 65537, 0, 393228, 65537, 0, 589828, 1, 2, 458757, 65537, 1, 524293, 65537, 1, 589829, 65537, 2, 589830, 131073, 2, 589832, 1, 2, 458761, 65537, 1, 524297, 65537, 1, 589833, 65537, 2, 458762, 65537, 1, 524298, 131073, 1, 589834, 131073, 2, 458763, 65537, 2, 458764, 65537, 2, 393229, 65537, 0, 458765, 65537, 2, 393230, 131073, 0, 458766, 131073, 2, 262154, 65537, 0, 262155, 65537, 0, 196612, 65537, 0, 196613, 65537, 0, 7, 65537, 0, 65543, 65537, 0, 65544, 65537, 0, 327685, 196609, 0, 327687, 196609, 0, 196619, 196609, 0, 196618, 262145, 0, 8, 262145, 0, 327692, 262145, 0, 327688, 262145, 0)
+
+[node name="background" type="Sprite2D" parent="." unique_id=1134580889]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(576.5, 323.25003)
+scale = Vector2(8.9765625, 10.117188)
+texture = ExtResource("2_vonw3")
+
+[node name="CharacterCb2d" parent="." unique_id=328820035 instance=ExtResource("3_w8frs")]
+position = Vector2(502, 340)
+maxVelocity = 400.0
+accelration = null
+deccelration = null

@@ -1,0 +1,64 @@
+[gd_scene format=4 uid="uid://bffs0yqr2jdrx"]
+
+[ext_resource type="Texture2D" uid="uid://eavr0xs5uq2o" path="res://textures/tileSetGrass.png" id="1_u52ul"]
+[ext_resource type="Texture2D" uid="uid://c4nmu0c1tncnf" path="res://textures/background.png" id="2_vonw3"]
+[ext_resource type="PackedScene" uid="uid://bc2yjrn2eh2gp" path="res://scenes/characterCB2D.tscn" id="3_w8frs"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vonw3"]
+resource_name = "grass"
+texture = ExtResource("1_u52ul")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5756207, -8, 8, -8, 8, 8, -5.75548, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 7.073016, -8, 6.93433, 8, -8, 8)
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5756207, -8, 8, -8, 8, 8, -5.9900074, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 6.0328674, -8, 5.6168075, 8, -8, 8)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.7881603, -8, 8, -8, 8, 8, 0.5395756, 5.75548, -5.75548, 1.978447)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 5.935339, -0.17985916, 5.935339, -2.877739, -0.71943474, -8, 4.4964695)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 0.17985916, 3.956892, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_oi3di"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_vonw3")
+
+[node name="level" type="Node2D" unique_id=1413155370]
+
+[node name="TileMap" type="TileMap" parent="." unique_id=962036808]
+visible = false
+texture_filter = 3
+scale = Vector2(4, 4)
+tile_set = SubResource("TileSet_oi3di")
+format = 2
+
+[node name="CharacterCb2d" parent="." unique_id=328820035 instance=ExtResource("3_w8frs")]
+position = Vector2(502, 340)
+maxVelocity = 400.0
+
+[node name="Camera2D" type="Camera2D" parent="CharacterCb2d" unique_id=288081299]
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
+
+[node name="background" type="Sprite2D" parent="CharacterCb2d/Camera2D" unique_id=1134580889]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(73, -2)
+scale = Vector2(8.9765625, 10.117188)
+texture = ExtResource("2_vonw3")
+
+[node name="Layer0" type="TileMapLayer" parent="." unique_id=1981626734]
+texture_filter = 3
+use_parent_material = true
+scale = Vector2(4, 4)
+tile_map_data = PackedByteArray("AAADAAYAAQAAAAAAAAADAAcAAQAAAAEAAAADAAgAAQAAAAIAAAAEAAYAAQABAAAAAAAEAAcAAQABAAEAAAAEAAgAAQABAAEAAAAFAAYAAQABAAAAAAAGAAYAAQABAAAAAAAGAAcAAQABAAEAAAAGAAgAAQACAAEAAAAHAAYAAQABAAAAAAAHAAcAAQABAAIAAAAIAAYAAQABAAAAAAAIAAcAAQABAAEAAAAIAAgAAQAAAAEAAAAJAAYAAQABAAAAAAAKAAYAAQABAAAAAAALAAYAAQABAAAAAAAMAAYAAQABAAAAAAAEAAkAAQAAAAIAAAAFAAcAAQABAAEAAAAFAAgAAQABAAEAAAAFAAkAAQABAAIAAAAGAAkAAQACAAIAAAAIAAkAAQAAAAIAAAAJAAcAAQABAAEAAAAJAAgAAQABAAEAAAAJAAkAAQABAAIAAAAKAAcAAQABAAEAAAAKAAgAAQACAAEAAAAKAAkAAQACAAIAAAALAAcAAQABAAIAAAAMAAcAAQABAAIAAAANAAYAAQABAAAAAAANAAcAAQABAAIAAAAOAAYAAQACAAAAAAAOAAcAAQACAAIAAAAKAAQAAQABAAAAAAALAAQAAQABAAAAAAAEAAMAAQABAAAAAAAFAAMAAQABAAAAAAAHAAAAAQABAAAAAAAHAAEAAQABAAAAAAAIAAEAAQABAAAAAAAFAAUAAQADAAAAAAAHAAUAAQADAAAAAAALAAMAAQADAAAAAAAKAAMAAQAEAAAAAAAIAAAAAQAEAAAAAAAMAAUAAQAEAAAAAAAIAAUAAQAEAAAAAAA=")
+tile_set = SubResource("TileSet_oi3di")
